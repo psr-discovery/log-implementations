@@ -35,6 +35,7 @@ The following implementations can be discovered, but require manual instantiatio
 -   [laminas/laminas-log](https://github.com/laminas/laminas-log) ^2.9
 -   [monolog/monolog](https://github.com/Seldaek/monolog) ^1.11 | ^2.0 | ^3.0
 -   [neos/flow-log](https://github.com/neos/flow-log) ^5.0 | ^6.0 | ^7.0 | ^8.0 | ^9.0
+-   [symfony/console](https://github.com/symfony/console) ^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
 -   [symfony/http-kernel](https://github.com/symfony/http-kernel) ^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
 
 The following mock implementations are also available:

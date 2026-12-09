@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 -   Support for [`symfony/http-kernel`](https://github.com/symfony/http-kernel) `^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0`, among the candidates that need configuration. Its `Logger` could be built without arguments, but it writes to stderr, so it is listed and not built.
+-   Support for [`symfony/console`](https://github.com/symfony/console) `^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0`, among the candidates that need configuration.
 
 ## [1.2.0] - 2026-12-08
 

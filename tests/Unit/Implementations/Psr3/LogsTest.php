@@ -139,6 +139,7 @@ it('appends the candidates that need configuration in allCandidates()', function
         'neos/flow-log',
         'laminas/laminas-log',
         'symfony/http-kernel',
+        'symfony/console',
     ]);
 });
 
