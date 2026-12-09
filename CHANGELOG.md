@@ -21,6 +21,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   `Logs::prefer()` no longer discards the default candidates when it is the first call made to the registry.
 -   The README's "Using a Specific Implementation" example passed a package name to `use()`, which accepts an instance.
 -   `Logs::allCandidates()` and `Discover::logs()` now reflect `add()`, `prefer()` and `set()` calls made after the list was first read.
+-   `laminas/laminas-log` was built as `Laminas\Log\Logger`, which is not a PSR-3 logger, so `Logs::discover()` threw a `TypeError` when it was the first installed candidate. Its PSR-3 adapter needs a logger with at least one writer, so the package moved to the candidates that need configuration: `Logs::allCandidates()` and `Discover::logs()` still list it, and `Discover::log()` no longer tries to build it.
 
 ## [1.1.0] - 2024-12-05
 

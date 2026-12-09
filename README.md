@@ -28,12 +28,12 @@ The following `psr/log-implementation` implementations are discovered and instan
 
 -   [apix/log](https://github.com/laminas/laminas-log) ^1.0
 -   [graylog2/gelf-php](https://github.com/bzikarsky/gelf-php) ^1.2 | ^2.0
--   [laminas/laminas-log](https://github.com/laminas/laminas-log) ^2.9
 -   [yiisoft/log](https://github.com/yiisoft/log) ^1.0 | ^2.0
 
 The following implementations can be discovered, but require manual instantiation due to their configuration requirements:
 
 -   [google/cloud-logging](https://github.com/googleapis/google-cloud-php-logging) ^1.22.1
+-   [laminas/laminas-log](https://github.com/laminas/laminas-log) ^2.9
 -   [monolog/monolog](https://github.com/Seldaek/monolog) ^1.11 | ^2.0 | ^3.0
 -   [neos/flow-log](https://github.com/neos/flow-log) ^5.0 | ^6.0 | ^7.0 | ^8.0
 

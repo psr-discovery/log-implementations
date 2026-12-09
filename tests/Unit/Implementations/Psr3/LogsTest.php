@@ -30,7 +30,7 @@ it('keeps the default candidates when prefer() is the first call', function (): 
     $packages = array_keys(Logs::candidates()->all());
 
     expect($packages[0] ?? null)->toBe('yiisoft/log');
-    expect($packages)->toContain('laminas/laminas-log');
+    expect($packages)->toContain('apix/log');
 });
 
 it('reports the instance passed to use() through using()', function (): void {
@@ -63,7 +63,7 @@ it('replaces the list allCandidates() already returned when set() is called', fu
     ]));
 
     expect($all->has('vendor/custom'))->toBeTrue();
-    expect($all->has('laminas/laminas-log'))->toBeFalse();
+    expect($all->has('apix/log'))->toBeFalse();
 });
 
 it('reorders the list allCandidates() already returned when prefer() is called', function (): void {
@@ -99,4 +99,8 @@ it('keeps the instance passed to use() when its candidates change', function ():
     Logs::set(CandidatesCollection::create());
 
     expect(Logs::using())->toBe($instance);
+});
+it('offers laminas/laminas-log only as a candidate that needs configuration', function (): void {
+    expect(Logs::candidates()->has('laminas/laminas-log'))->toBeFalse()
+        ->and(Logs::allCandidates()->has('laminas/laminas-log'))->toBeTrue();
 });

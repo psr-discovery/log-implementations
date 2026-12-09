@@ -77,12 +77,6 @@ final class Logs extends Implementation implements LogsContract
         ));
 
         self::$candidates->add(CandidateEntity::create(
-            package: 'laminas/laminas-log',
-            version: '^2.9',
-            builder: static fn (string $class = '\Laminas\Log\Logger'): object => new $class(),
-        ));
-
-        self::$candidates->add(CandidateEntity::create(
             package: 'apix/log',
             version: '^1.0',
             builder: static fn (string $class = '\Apix\Log\Logger'): object => new $class(),
@@ -174,6 +168,12 @@ final class Logs extends Implementation implements LogsContract
         $extendedCandidates->add(CandidateEntity::create(
             package: 'neos/flow-log',
             version: '^5.0 | ^6.0 | ^7.0 | ^8.0',
+            builder: static fn () => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'laminas/laminas-log',
+            version: '^2.9',
             builder: static fn () => null,
         ));
     }
