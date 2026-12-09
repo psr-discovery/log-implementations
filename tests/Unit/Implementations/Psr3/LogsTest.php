@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use Composer\Semver\Constraint\ConstraintInterface;
+use Composer\Semver\VersionParser;
 use Psr\Log\LoggerInterface;
 use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Discover;
@@ -103,4 +105,131 @@ it('keeps the instance passed to use() when its candidates change', function ():
 it('offers laminas/laminas-log only as a candidate that needs configuration', function (): void {
     expect(Logs::candidates()->has('laminas/laminas-log'))->toBeFalse()
         ->and(Logs::allCandidates()->has('laminas/laminas-log'))->toBeTrue();
+});
+
+dataset('installed implementations', [
+    'colinodell/psr-testlogger',
+    'metasyntactical/inmemory-logger',
+    'graylog2/gelf-php',
+    'apix/log',
+    'yiisoft/log',
+]);
+
+it('lists its candidates in priority order', function (): void {
+    expect(array_keys(Logs::candidates()->all()))->toBe([
+        'psr-mock/log-implementation',
+        'colinodell/psr-testlogger',
+        'metasyntactical/inmemory-logger',
+        'graylog2/gelf-php',
+        'apix/log',
+        'yiisoft/log',
+    ]);
+});
+
+it('appends the candidates that need configuration in allCandidates()', function (): void {
+    expect(array_keys(Logs::allCandidates()->all()))->toBe([
+        ...array_keys(Logs::candidates()->all()),
+        'monolog/monolog',
+        'google/cloud-logging',
+        'neos/flow-log',
+        'laminas/laminas-log',
+    ]);
+});
+
+it('gives every candidate a version constraint Composer can parse', function (): void {
+    $parser = new VersionParser();
+
+    foreach (Logs::allCandidates()->all() as $candidate) {
+        expect($parser->parseConstraints($candidate->getVersion()))->toBeInstanceOf(ConstraintInterface::class);
+    }
+});
+
+it('discovers and builds each implementation installed for development', function (string $package): void {
+    $candidate = Logs::candidates()->get($package);
+
+    expect($candidate)->toBeInstanceOf(CandidateEntity::class);
+
+    $built = $candidate->build();
+    Logs::prefer($package);
+
+    expect($built)->toBeInstanceOf(LoggerInterface::class)
+        ->and(Discover::log())->toBeInstanceOf($built::class);
+})->with('installed implementations');
+
+it('returns the same candidates collection on every call', function (): void {
+    expect(Logs::candidates())->toBe(Logs::candidates())
+        ->and(Logs::allCandidates())->toBe(Logs::allCandidates());
+});
+
+it('discovers a candidate passed to add() once it is preferred', function (): void {
+    $instance = mock(LoggerInterface::class);
+    Logs::add(CandidateEntity::create('pestphp/pest', '*', static fn (): object => $instance));
+    Logs::prefer('pestphp/pest');
+
+    expect(Logs::discover())->toBe($instance);
+});
+
+it('discovers only from the candidates passed to set()', function (): void {
+    $instance = mock(LoggerInterface::class);
+    Logs::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => $instance),
+    ]));
+
+    expect(Logs::discover())->toBe($instance);
+});
+
+it('discovers nothing when no candidate is installed', function (): void {
+    Logs::set(CandidatesCollection::create([
+        CandidateEntity::create('vendor/missing', '^1.0', static fn (): object => new stdClass()),
+    ]));
+
+    expect(Logs::discover())->toBeNull()
+        ->and(Logs::singleton())->toBeNull();
+});
+
+it('builds a new instance on every discover() call', function (): void {
+    Logs::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => mock(LoggerInterface::class)),
+    ]));
+
+    expect(Logs::discover())->toBeInstanceOf(LoggerInterface::class)->not->toBe(Logs::discover());
+});
+
+it('returns one instance from singleton()', function (): void {
+    Logs::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => mock(LoggerInterface::class)),
+    ]));
+
+    expect(Logs::singleton())->toBeInstanceOf(LoggerInterface::class)->toBe(Logs::singleton());
+});
+
+it('returns the instance passed to use() from discover() and singleton()', function (): void {
+    $instance = mock(LoggerInterface::class);
+    Logs::use($instance);
+
+    expect(Logs::discover())->toBe($instance)
+        ->and(Logs::singleton())->toBe($instance);
+});
+
+it('returns to discovery when use() is given null', function (): void {
+    $discovered = mock(LoggerInterface::class);
+    Logs::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => $discovered),
+    ]));
+    Logs::use(mock(LoggerInterface::class));
+    Logs::use(null);
+
+    expect(Logs::using())->toBeNull()
+        ->and(Logs::discover())->toBe($discovered);
+});
+
+it('lists the installed candidates through discoveries()', function (): void {
+    Logs::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => new stdClass()),
+        CandidateEntity::create('vendor/missing', '^1.0', static fn (): object => new stdClass()),
+    ]));
+
+    $packages = array_map(static fn (CandidateEntity $candidate): string => $candidate->getPackage(), Logs::discoveries());
+
+    expect($packages)->toContain('pestphp/pest')->not->toContain('vendor/missing');
 });
