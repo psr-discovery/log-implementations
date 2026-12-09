@@ -26,7 +26,7 @@ Successful discovery requires the presence of a compatible implementation in the
 
 The following `psr/log-implementation` implementations are discovered and instantiated automatically:
 
--   [apix/log](https://github.com/laminas/laminas-log) ^1.0
+-   [apix/log](https://github.com/apix/log) ^1.0
 -   [graylog2/gelf-php](https://github.com/bzikarsky/gelf-php) ^1.2 | ^2.0
 -   [yiisoft/log](https://github.com/yiisoft/log) ^1.0 | ^2.0
 
