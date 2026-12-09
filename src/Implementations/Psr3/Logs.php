@@ -160,4 +160,9 @@ final class Logs extends Implementation implements LogsContract
         self::$singleton = $instance;
         self::$using = $instance;
     }
+
+    public static function using(): ?LoggerInterface
+    {
+        return self::$using;
+    }
 }

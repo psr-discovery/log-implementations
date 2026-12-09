@@ -30,3 +30,17 @@ it('keeps the default candidates when prefer() is the first call', function (): 
     expect($packages[0] ?? null)->toBe('yiisoft/log');
     expect($packages)->toContain('laminas/laminas-log');
 });
+
+it('reports the instance passed to use() through using()', function (): void {
+    $instance = mock(LoggerInterface::class);
+    Logs::use($instance);
+
+    expect(Logs::using())->toBe($instance);
+});
+
+it('makes Discover::log() return the instance passed to use()', function (): void {
+    $instance = mock(LoggerInterface::class);
+    Logs::use($instance);
+
+    expect(Discover::log())->toBe($instance);
+});
