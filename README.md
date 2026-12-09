@@ -40,7 +40,7 @@ The following implementations can be discovered, but require manual instantiatio
 The following mock implementations are also available:
 
 -   [colinodell/psr-testlogger](https://github.com/colinodell/psr-testlogger) ^1.0
--   [metasyntactical/inmemory-logger](https://github.com/MetaSyntactical/inmemory-logger) ^1.0
+-   [metasyntactical/inmemory-logger](https://github.com/MetaSyntactical/inmemory-logger) ^2.0
 -   [psr-mock/log-implementation](https://github.com/psr-mock/log-implementation) ^1.0
 
 If [a particular implementation](https://packagist.org/providers/psr/log-implementation) is missing that you'd like to see, please open a pull request adding support.

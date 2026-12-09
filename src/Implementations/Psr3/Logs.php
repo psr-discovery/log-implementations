@@ -66,7 +66,7 @@ final class Logs extends Implementation implements LogsContract
 
         self::$candidates->add(CandidateEntity::create(
             package: 'metasyntactical/inmemory-logger',
-            version: '^1.0',
+            version: '^2.0',
             builder: static fn (string $class = '\MetaSyntactical\Log\InMemoryLogger\InMemoryLogger'): object => new $class(),
         ));
 

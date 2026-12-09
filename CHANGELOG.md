@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   Require `psr-discovery/discovery` `^1.3`, which is what makes `Discover` honour `use()`.
 -   `Logs::singleton()` and `Discover::log(singleton: true)` now return the same instance. Each used to keep its own.
 -   `add()`, `prefer()` and `set()` no longer clear an instance set with `use()`. It stays in use until `use(null)`.
+-   `metasyntactical/inmemory-logger` is supported at `^2.0` instead of `^1.0`. The older releases cannot be installed on PHP 8.2, which this package requires.
 
 ### Fixed
 
