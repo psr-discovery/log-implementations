@@ -1,4 +1,4 @@
-**Lightweight library that discovers available [PSR-3 Log](https://www.php-fig.org/psr/psr-3/) implementations by searching for a list of well-known classes that implement the relevant interface, and returns an instance of the first one that is found.**
+**Lightweight library that discovers available [PSR-3 Log](https://www.php-fig.org/psr/psr-3/) implementations by searching for a list of well-known packages that implement the relevant interface, and returns an instance of the first one that is found.**
 
 This package is part of the [PSR Discovery](https://github.com/psr-discovery) utility suite, which also supports [PSR-18 HTTP Clients](https://github.com/psr-discovery/http-client-implementations), [PSR-17 HTTP Factories](https://github.com/psr-discovery/http-factory-implementations), [PSR-14 Event Dispatchers](https://github.com/psr-discovery/event-dispatcher-implementations), [PSR-11 Containers](https://github.com/psr-discovery/container-implementations) and [PSR-6 Caches](https://github.com/psr-discovery/cache-implementations).
 
@@ -9,7 +9,6 @@ This is largely intended for inclusion in libraries like SDKs that wish to suppo
 -   [Installation](#installation)
 -   [Usage](#usage)
 -   [Handling Failures](#handling-failures)
--   [Exceptions](#exceptions)
 -   [Singletons](#singletons)
 -   [Mocking Priority](#mocking-priority)
 -   [Preferring an Implementation](#preferring-an-implementation)
@@ -70,13 +69,13 @@ use PsrDiscovery\Discover;
 $logs = Discover::logs();
 
 foreach ($logs as $log) {
-    echo sprintf('Discovered %s v%s', $log->getPackage(), $log->getVersion());
+    echo sprintf('Discovered %s (supports %s)', $log->getPackage(), $log->getVersion());
 }
 ```
 
 ## Handling Failures
 
-If the library is unable to discover a suitable PSR-6 implementation, the `Discover::log()` discovery method will simply return `null`. This allows you to handle the failure gracefully, for example by falling back to a default implementation.
+If the library is unable to discover a suitable PSR-3 implementation, the `Discover::log()` discovery method will simply return `null`. This allows you to handle the failure gracefully, for example by falling back to a default implementation.
 
 Example:
 
@@ -124,10 +123,10 @@ If you wish to prefer a specific implementation over others, you can `prefer()` 
 use PsrDiscovery\Discover;
 use PsrDiscovery\Implementations\Psr3\Logs;
 
-// Prefer the a specific implementation of PSR-3 over others.
-Logs::prefer('league/container');
+// Prefer a specific implementation of PSR-3 over others.
+Logs::prefer('apix/log');
 
-// Return an instance of League\Container\Container,
+// Return an instance of Apix\Log\Logger,
 // or the next available from the list of candidates,
 // Returns null if none are discovered.
 $log = Discover::log();
