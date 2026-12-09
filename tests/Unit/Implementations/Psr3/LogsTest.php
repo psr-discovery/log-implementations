@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Composer\Semver\Constraint\ConstraintInterface;
-use Composer\Semver\VersionParser;
+use Composer\Semver\{Semver, VersionParser};
 use Psr\Log\LoggerInterface;
 use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Discover;
@@ -110,6 +110,15 @@ it('offers laminas/laminas-log only as a candidate that needs configuration', fu
 it('offers symfony/http-kernel only as a candidate that needs configuration', function (): void {
     expect(Logs::candidates()->has('symfony/http-kernel'))->toBeFalse()
         ->and(Logs::allCandidates()->has('symfony/http-kernel'))->toBeTrue();
+});
+
+it('offers neos/flow-log only at the releases that install on PHP 8.2', function (): void {
+    $version = Logs::allCandidates()->get('neos/flow-log')?->getVersion() ?? '';
+
+    expect(Semver::satisfies('9.2.5', $version))->toBeTrue()
+        ->and(Semver::satisfies('7.0.0', $version))->toBeTrue()
+        ->and(Semver::satisfies('6.3.21', $version))->toBeFalse()
+        ->and(Semver::satisfies('5.3.28', $version))->toBeFalse();
 });
 
 dataset('installed implementations', [

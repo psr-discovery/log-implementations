@@ -13,6 +13,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   Support for [`illuminate/log`](https://github.com/illuminate/log) `^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0`, among the candidates that need configuration.
 -   Support for [`cakephp/log`](https://github.com/cakephp/log) `^4.0 | ^5.0`, among the candidates that need configuration.
 
+### Changed
+
+-   `neos/flow-log` is supported at `^7.0 | ^8.0 | ^9.0` instead of `^5.0 | ^6.0 | ^7.0 | ^8.0 | ^9.0`. Releases 5 and 6 cannot be installed on PHP 8.2, which this package requires.
+
 ## [1.2.0] - 2026-12-08
 
 ### Added
