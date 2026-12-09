@@ -65,8 +65,6 @@ interface LogsContract extends ImplementationContract
 
     /**
      * Use a specific implementation instance.
-     *
-     * @param ?LoggerInterface $instance
      */
     public static function use(?LoggerInterface $instance): void;
 
