@@ -17,15 +17,12 @@ final class Logs extends Implementation implements LogsContract
 
     private static ?CandidatesCollection $extendedCandidates = null;
 
-    private static ?LoggerInterface      $singleton = null;
-
     private static ?LoggerInterface      $using = null;
 
     public static function add(CandidateEntity $candidate): void
     {
         parent::add($candidate);
         self::refreshExtendedCandidates();
-        self::use(null);
     }
 
     /**
@@ -121,7 +118,6 @@ final class Logs extends Implementation implements LogsContract
     {
         parent::prefer($package);
         self::refreshExtendedCandidates();
-        self::use(null);
     }
 
     public static function set(CandidatesCollection $candidates): void
@@ -129,21 +125,22 @@ final class Logs extends Implementation implements LogsContract
         self::$candidates ??= CandidatesCollection::create();
         parent::set($candidates);
         self::refreshExtendedCandidates();
-        self::use(null);
     }
 
+    /**
+     * @psalm-suppress MoreSpecificReturnType,LessSpecificReturnStatement
+     */
     public static function singleton(): ?LoggerInterface
     {
         if (self::$using instanceof LoggerInterface) {
             return self::$using;
         }
 
-        return self::$singleton ??= self::discover();
+        return Discover::log(singleton: true);
     }
 
     public static function use(?LoggerInterface $instance): void
     {
-        self::$singleton = $instance;
         self::$using = $instance;
     }
 

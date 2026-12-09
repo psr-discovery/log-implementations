@@ -12,14 +12,14 @@ beforeEach(function (): void {
     foreach ([Logs::class] as $registry) {
         $reflection = new ReflectionClass($registry);
 
-        foreach (['candidates', 'extendedCandidates', 'singleton', 'using'] as $property) {
+        foreach (['candidates', 'extendedCandidates', 'using'] as $property) {
             $reflection->getProperty($property)->setValue(null, null);
         }
     }
 
     $discover = new ReflectionClass(Discover::class);
 
-    foreach (['candidates', 'discovered', 'extendedCandidates', 'singletons'] as $property) {
+    foreach (['candidates', 'discovered', 'extendedCandidates', 'singletons', 'snapshots'] as $property) {
         $discover->getProperty($property)->setValue(null, []);
     }
 });
@@ -80,4 +80,23 @@ it('keeps the candidates that need configuration when set() is called', function
     Logs::set(CandidatesCollection::create());
 
     expect($all->has('monolog/monolog'))->toBeTrue();
+});
+
+it('shares its singleton with Discover', function (): void {
+    Logs::set(CandidatesCollection::create([
+        CandidateEntity::create('pestphp/pest', '*', static fn (): object => mock(LoggerInterface::class)),
+    ]));
+
+    expect(Logs::singleton())->toBe(Discover::log(singleton: true));
+});
+
+it('keeps the instance passed to use() when its candidates change', function (): void {
+    $instance = mock(LoggerInterface::class);
+    Logs::use($instance);
+
+    Logs::add(CandidateEntity::create('vendor/custom', '^1.0', static fn (): object => new stdClass()));
+    Logs::prefer('vendor/custom');
+    Logs::set(CandidatesCollection::create());
+
+    expect(Logs::using())->toBe($instance);
 });
