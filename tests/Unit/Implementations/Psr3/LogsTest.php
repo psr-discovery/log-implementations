@@ -3,7 +3,9 @@
 declare(strict_types=1);
 
 use Psr\Log\LoggerInterface;
+use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Discover;
+use PsrDiscovery\Entities\CandidateEntity;
 use PsrDiscovery\Implementations\Psr3\Logs;
 
 beforeEach(function (): void {
@@ -43,4 +45,39 @@ it('makes Discover::log() return the instance passed to use()', function (): voi
     Logs::use($instance);
 
     expect(Discover::log())->toBe($instance);
+});
+
+it('adds to the list allCandidates() already returned', function (): void {
+    $all = Logs::allCandidates();
+
+    Logs::add(CandidateEntity::create('vendor/custom', '^1.0', static fn (): object => new stdClass()));
+
+    expect($all->has('vendor/custom'))->toBeTrue();
+});
+
+it('replaces the list allCandidates() already returned when set() is called', function (): void {
+    $all = Logs::allCandidates();
+
+    Logs::set(CandidatesCollection::create([
+        'vendor/custom' => CandidateEntity::create('vendor/custom', '^1.0', static fn (): object => new stdClass()),
+    ]));
+
+    expect($all->has('vendor/custom'))->toBeTrue();
+    expect($all->has('laminas/laminas-log'))->toBeFalse();
+});
+
+it('reorders the list allCandidates() already returned when prefer() is called', function (): void {
+    $all = Logs::allCandidates();
+
+    Logs::prefer('yiisoft/log');
+
+    expect(array_key_first($all->all()))->toBe('yiisoft/log');
+});
+
+it('keeps the candidates that need configuration when set() is called', function (): void {
+    $all = Logs::allCandidates();
+
+    Logs::set(CandidatesCollection::create());
+
+    expect($all->has('monolog/monolog'))->toBeTrue();
 });

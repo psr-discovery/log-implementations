@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 -   `Logs::prefer()` no longer discards the default candidates when it is the first call made to the registry.
 -   The README's "Using a Specific Implementation" example passed a package name to `use()`, which accepts an instance.
+-   `Logs::allCandidates()` and `Discover::logs()` now reflect `add()`, `prefer()` and `set()` calls made after the list was first read.
 
 ## [1.1.0] - 2024-12-05
 

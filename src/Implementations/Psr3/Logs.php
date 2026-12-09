@@ -24,6 +24,7 @@ final class Logs extends Implementation implements LogsContract
     public static function add(CandidateEntity $candidate): void
     {
         parent::add($candidate);
+        self::refreshExtendedCandidates();
         self::use(null);
     }
 
@@ -36,28 +37,11 @@ final class Logs extends Implementation implements LogsContract
             return self::$extendedCandidates;
         }
 
-        self::$extendedCandidates = CandidatesCollection::create();
-        self::$extendedCandidates->set(self::candidates());
+        $extendedCandidates = CandidatesCollection::create();
+        self::$extendedCandidates = $extendedCandidates;
+        self::refreshExtendedCandidates();
 
-        self::$extendedCandidates->add(CandidateEntity::create(
-            package: 'monolog/monolog',
-            version: '^1.11 | ^2.0 | ^3.0',
-            builder: static fn () => null,
-        ));
-
-        self::$extendedCandidates->add(CandidateEntity::create(
-            package: 'google/cloud-logging',
-            version: '^1.22',
-            builder: static fn () => null,
-        ));
-
-        self::$extendedCandidates->add(CandidateEntity::create(
-            package: 'neos/flow-log',
-            version: '^5.0 | ^6.0 | ^7.0 | ^8.0',
-            builder: static fn () => null,
-        ));
-
-        return self::$extendedCandidates;
+        return $extendedCandidates;
     }
 
     /**
@@ -136,6 +120,7 @@ final class Logs extends Implementation implements LogsContract
     public static function prefer(string $package): void
     {
         parent::prefer($package);
+        self::refreshExtendedCandidates();
         self::use(null);
     }
 
@@ -143,6 +128,7 @@ final class Logs extends Implementation implements LogsContract
     {
         self::$candidates ??= CandidatesCollection::create();
         parent::set($candidates);
+        self::refreshExtendedCandidates();
         self::use(null);
     }
 
@@ -164,5 +150,34 @@ final class Logs extends Implementation implements LogsContract
     public static function using(): ?LoggerInterface
     {
         return self::$using;
+    }
+
+    private static function refreshExtendedCandidates(): void
+    {
+        $extendedCandidates = self::$extendedCandidates;
+
+        if (! $extendedCandidates instanceof CandidatesCollection) {
+            return;
+        }
+
+        $extendedCandidates->set(self::candidates());
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'monolog/monolog',
+            version: '^1.11 | ^2.0 | ^3.0',
+            builder: static fn () => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'google/cloud-logging',
+            version: '^1.22',
+            builder: static fn () => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'neos/flow-log',
+            version: '^5.0 | ^6.0 | ^7.0 | ^8.0',
+            builder: static fn () => null,
+        ));
     }
 }
