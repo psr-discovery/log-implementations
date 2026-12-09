@@ -107,6 +107,11 @@ it('offers laminas/laminas-log only as a candidate that needs configuration', fu
         ->and(Logs::allCandidates()->has('laminas/laminas-log'))->toBeTrue();
 });
 
+it('offers symfony/http-kernel only as a candidate that needs configuration', function (): void {
+    expect(Logs::candidates()->has('symfony/http-kernel'))->toBeFalse()
+        ->and(Logs::allCandidates()->has('symfony/http-kernel'))->toBeTrue();
+});
+
 dataset('installed implementations', [
     'colinodell/psr-testlogger',
     'metasyntactical/inmemory-logger',
@@ -133,6 +138,7 @@ it('appends the candidates that need configuration in allCandidates()', function
         'google/cloud-logging',
         'neos/flow-log',
         'laminas/laminas-log',
+        'symfony/http-kernel',
     ]);
 });
 
