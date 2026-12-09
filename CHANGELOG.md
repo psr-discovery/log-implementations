@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 -   `Logs::using()` returns the instance set with `use()`, and `Discover::log()` now returns that instance instead of ignoring it.
+-   Support for `google/cloud-logging` 2 and `neos/flow-log` 9, both among the candidates that need configuration.
 
 ### Changed
 
