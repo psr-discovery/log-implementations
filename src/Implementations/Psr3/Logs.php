@@ -17,7 +17,7 @@ final class Logs extends Implementation implements LogsContract
 
     private static ?CandidatesCollection $extendedCandidates = null;
 
-    private static ?LoggerInterface      $using = null;
+    private static ?LoggerInterface $using = null;
 
     public static function add(CandidateEntity $candidate): void
     {
