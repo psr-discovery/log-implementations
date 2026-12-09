@@ -156,25 +156,25 @@ final class Logs extends Implementation implements LogsContract
         $extendedCandidates->add(CandidateEntity::create(
             package: 'monolog/monolog',
             version: '^1.11 | ^2.0 | ^3.0',
-            builder: static fn () => null,
+            builder: static fn (): null => null,
         ));
 
         $extendedCandidates->add(CandidateEntity::create(
             package: 'google/cloud-logging',
             version: '^1.22 | ^2.0',
-            builder: static fn () => null,
+            builder: static fn (): null => null,
         ));
 
         $extendedCandidates->add(CandidateEntity::create(
             package: 'neos/flow-log',
             version: '^5.0 | ^6.0 | ^7.0 | ^8.0 | ^9.0',
-            builder: static fn () => null,
+            builder: static fn (): null => null,
         ));
 
         $extendedCandidates->add(CandidateEntity::create(
             package: 'laminas/laminas-log',
             version: '^2.9',
-            builder: static fn () => null,
+            builder: static fn (): null => null,
         ));
     }
 }
