@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PsrDiscovery\Implementations\Psr3;
 
+use Override;
 use Psr\Log\LoggerInterface;
 use PsrDiscovery\Collections\CandidatesCollection;
 use PsrDiscovery\Contracts\Implementations\Psr3\LogsContract;
@@ -19,6 +20,7 @@ final class Logs extends Implementation implements LogsContract
 
     private static ?LoggerInterface $using = null;
 
+    #[Override]
     public static function add(CandidateEntity $candidate): void
     {
         parent::add($candidate);
@@ -28,6 +30,7 @@ final class Logs extends Implementation implements LogsContract
     /**
      * @psalm-suppress MixedInferredReturnType,MixedReturnStatement
      */
+    #[Override]
     public static function allCandidates(): CandidatesCollection
     {
         if (self::$extendedCandidates instanceof CandidatesCollection) {
@@ -44,6 +47,7 @@ final class Logs extends Implementation implements LogsContract
     /**
      * @psalm-suppress MixedInferredReturnType,MixedReturnStatement
      */
+    #[Override]
     public static function candidates(): CandidatesCollection
     {
         if (self::$candidates instanceof CandidatesCollection) {
@@ -94,6 +98,7 @@ final class Logs extends Implementation implements LogsContract
     /**
      * @psalm-suppress MoreSpecificReturnType,LessSpecificReturnStatement
      */
+    #[Override]
     public static function discover(): ?LoggerInterface
     {
         if (self::$using instanceof LoggerInterface) {
@@ -103,17 +108,20 @@ final class Logs extends Implementation implements LogsContract
         return Discover::log();
     }
 
+    #[Override]
     public static function discoveries(): array
     {
         return Discover::logs();
     }
 
+    #[Override]
     public static function prefer(string $package): void
     {
         parent::prefer($package);
         self::refreshExtendedCandidates();
     }
 
+    #[Override]
     public static function set(CandidatesCollection $candidates): void
     {
         self::$candidates ??= CandidatesCollection::create();
@@ -124,6 +132,7 @@ final class Logs extends Implementation implements LogsContract
     /**
      * @psalm-suppress MoreSpecificReturnType,LessSpecificReturnStatement
      */
+    #[Override]
     public static function singleton(): ?LoggerInterface
     {
         if (self::$using instanceof LoggerInterface) {
@@ -133,11 +142,13 @@ final class Logs extends Implementation implements LogsContract
         return Discover::log(singleton: true);
     }
 
+    #[Override]
     public static function use(?LoggerInterface $instance): void
     {
         self::$using = $instance;
     }
 
+    #[Override]
     public static function using(): ?LoggerInterface
     {
         return self::$using;
