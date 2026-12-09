@@ -141,6 +141,7 @@ it('appends the candidates that need configuration in allCandidates()', function
         'symfony/http-kernel',
         'symfony/console',
         'illuminate/log',
+        'cakephp/log',
     ]);
 });
 

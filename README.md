@@ -31,6 +31,7 @@ The following `psr/log-implementation` implementations are discovered and instan
 
 The following implementations can be discovered, but require manual instantiation due to their configuration requirements:
 
+-   [cakephp/log](https://github.com/cakephp/log) ^4.0 | ^5.0
 -   [google/cloud-logging](https://github.com/googleapis/google-cloud-php-logging) ^1.22 | ^2.0
 -   [illuminate/log](https://github.com/illuminate/log) ^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0
 -   [laminas/laminas-log](https://github.com/laminas/laminas-log) ^2.9

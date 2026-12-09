@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 -   Support for [`symfony/http-kernel`](https://github.com/symfony/http-kernel) `^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0`, among the candidates that need configuration. Its `Logger` could be built without arguments, but it writes to stderr, so it is listed and not built.
 -   Support for [`symfony/console`](https://github.com/symfony/console) `^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0`, among the candidates that need configuration.
 -   Support for [`illuminate/log`](https://github.com/illuminate/log) `^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0`, among the candidates that need configuration.
+-   Support for [`cakephp/log`](https://github.com/cakephp/log) `^4.0 | ^5.0`, among the candidates that need configuration.
 
 ## [1.2.0] - 2026-12-08
 
