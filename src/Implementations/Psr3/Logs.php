@@ -56,11 +56,7 @@ final class Logs extends Implementation implements LogsContract
 
         self::$candidates = CandidatesCollection::create();
 
-        self::$candidates->add(CandidateEntity::create(
-            package: 'psr-mock/log-implementation',
-            version: '^1.0',
-            builder: static fn (string $class = '\PsrMock\Psr3\Log'): object => new $class(),
-        ));
+        // psr-mock/log-implementation is not published yet. Its candidate goes here, ahead of the others, when it is.
 
         self::$candidates->add(CandidateEntity::create(
             package: 'colinodell/psr-testlogger',

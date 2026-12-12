@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 -   `graylog2/gelf-php` is now among the candidates that need configuration. `Discover::log()` built `Gelf\Logger` with its default transport, which sends every record over UDP to `127.0.0.1:12201`; it now returns the next candidate, or `null`. `Discover::logs()` still lists the package.
 
+### Removed
+
+-   The candidate for `psr-mock/log-implementation`. No package of that name has been published, so it never matched. It returns when the package exists.
+
 ## [1.3.0] - 2026-12-09
 
 ### Added

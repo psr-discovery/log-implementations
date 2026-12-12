@@ -130,7 +130,6 @@ dataset('installed implementations', [
 
 it('lists its candidates in priority order', function (): void {
     expect(array_keys(Logs::candidates()->all()))->toBe([
-        'psr-mock/log-implementation',
         'colinodell/psr-testlogger',
         'metasyntactical/inmemory-logger',
         'apix/log',
