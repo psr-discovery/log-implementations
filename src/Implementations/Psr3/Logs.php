@@ -75,12 +75,6 @@ final class Logs extends Implementation implements LogsContract
         ));
 
         self::$candidates->add(CandidateEntity::create(
-            package: 'graylog2/gelf-php',
-            version: '^1.2 | ^2.0',
-            builder: static fn (string $class = '\Gelf\Logger'): object => new $class(),
-        ));
-
-        self::$candidates->add(CandidateEntity::create(
             package: 'apix/log',
             version: '^1.0',
             builder: static fn (string $class = '\Apix\Log\Logger'): object => new $class(),
@@ -163,6 +157,12 @@ final class Logs extends Implementation implements LogsContract
         }
 
         $extendedCandidates->set(self::candidates());
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'graylog2/gelf-php',
+            version: '^1.2 | ^2.0',
+            builder: static fn (): null => null,
+        ));
 
         $extendedCandidates->add(CandidateEntity::create(
             package: 'monolog/monolog',

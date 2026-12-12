@@ -124,7 +124,6 @@ it('offers neos/flow-log only at the releases that install on PHP 8.2', function
 dataset('installed implementations', [
     'colinodell/psr-testlogger',
     'metasyntactical/inmemory-logger',
-    'graylog2/gelf-php',
     'apix/log',
     'yiisoft/log',
 ]);
@@ -134,7 +133,6 @@ it('lists its candidates in priority order', function (): void {
         'psr-mock/log-implementation',
         'colinodell/psr-testlogger',
         'metasyntactical/inmemory-logger',
-        'graylog2/gelf-php',
         'apix/log',
         'yiisoft/log',
     ]);
@@ -143,6 +141,7 @@ it('lists its candidates in priority order', function (): void {
 it('appends the candidates that need configuration in allCandidates()', function (): void {
     expect(array_keys(Logs::allCandidates()->all()))->toBe([
         ...array_keys(Logs::candidates()->all()),
+        'graylog2/gelf-php',
         'monolog/monolog',
         'google/cloud-logging',
         'neos/flow-log',

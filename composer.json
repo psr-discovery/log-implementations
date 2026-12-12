@@ -27,7 +27,6 @@
         "apix/log": "^1.0",
         "colinodell/psr-testlogger": "^1.0",
         "friendsofphp/php-cs-fixer": "^3.95",
-        "graylog2/gelf-php": "^1.2 || ^2.0",
         "metasyntactical/inmemory-logger": "^2.0",
         "mockery/mockery": "^1.6.12",
         "pestphp/pest": "^3.8",
