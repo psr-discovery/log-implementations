@@ -58,11 +58,13 @@ composer require psr-discovery/log-implementations
 ```php
 use PsrDiscovery\Discover;
 
-// Return an instance of the first discovered PSR-3 Log implementation.
+// Return an instance of the first discovered PSR-3 Log implementation, or null.
 $log = Discover::log();
 
-$log->info('Hello World!');
+$log?->info('Hello World!');
 ```
+
+Most loggers need configuration, such as a handler or a destination, and are not instantiated for you. When only such libraries are installed, as in a Laravel or Symfony application, `Discover::log()` returns `null`. See [Handling Failures](#handling-failures).
 
 You can also use `Discover::logs()` to retrieve an array with all discovered implementations. This is useful if you want to support implementations that can't be instantiated without configuration.
 
