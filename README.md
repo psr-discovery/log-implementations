@@ -26,7 +26,6 @@ Successful discovery requires the presence of a compatible implementation in the
 The following `psr/log-implementation` implementations are discovered and instantiated automatically:
 
 -   [apix/log](https://github.com/apix/log) ^1.0
--   [yiisoft/log](https://github.com/yiisoft/log) ^1.0 | ^2.0
 
 The following implementations can be discovered, but require manual instantiation due to their configuration requirements:
 
@@ -39,6 +38,7 @@ The following implementations can be discovered, but require manual instantiatio
 -   [neos/flow-log](https://github.com/neos/flow-log) ^7.0 | ^8.0 | ^9.0
 -   [symfony/console](https://github.com/symfony/console) ^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
 -   [symfony/http-kernel](https://github.com/symfony/http-kernel) ^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
+-   [yiisoft/log](https://github.com/yiisoft/log) ^1.0 | ^2.0
 
 The following mock implementations are also available:
 

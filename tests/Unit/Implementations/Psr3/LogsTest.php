@@ -27,12 +27,12 @@ beforeEach(function (): void {
 });
 
 it('keeps the default candidates when prefer() is the first call', function (): void {
-    Logs::prefer('yiisoft/log');
+    Logs::prefer('apix/log');
 
     $packages = array_keys(Logs::candidates()->all());
 
-    expect($packages[0] ?? null)->toBe('yiisoft/log');
-    expect($packages)->toContain('apix/log');
+    expect($packages[0] ?? null)->toBe('apix/log');
+    expect($packages)->toContain('colinodell/psr-testlogger');
 });
 
 it('reports the instance passed to use() through using()', function (): void {
@@ -71,9 +71,9 @@ it('replaces the list allCandidates() already returned when set() is called', fu
 it('reorders the list allCandidates() already returned when prefer() is called', function (): void {
     $all = Logs::allCandidates();
 
-    Logs::prefer('yiisoft/log');
+    Logs::prefer('apix/log');
 
-    expect(array_key_first($all->all()))->toBe('yiisoft/log');
+    expect(array_key_first($all->all()))->toBe('apix/log');
 });
 
 it('keeps the candidates that need configuration when set() is called', function (): void {
@@ -125,7 +125,6 @@ dataset('installed implementations', [
     'colinodell/psr-testlogger',
     'metasyntactical/inmemory-logger',
     'apix/log',
-    'yiisoft/log',
 ]);
 
 it('lists its candidates in priority order', function (): void {
@@ -133,13 +132,13 @@ it('lists its candidates in priority order', function (): void {
         'colinodell/psr-testlogger',
         'metasyntactical/inmemory-logger',
         'apix/log',
-        'yiisoft/log',
     ]);
 });
 
 it('appends the candidates that need configuration in allCandidates()', function (): void {
     expect(array_keys(Logs::allCandidates()->all()))->toBe([
         ...array_keys(Logs::candidates()->all()),
+        'yiisoft/log',
         'graylog2/gelf-php',
         'monolog/monolog',
         'google/cloud-logging',

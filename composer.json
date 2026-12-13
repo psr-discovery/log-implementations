@@ -34,8 +34,7 @@
         "phpstan/phpstan-strict-rules": "^2.1",
         "rector/rector": "^2.9",
         "vimeo/psalm": "^7.32",
-        "wikimedia/composer-merge-plugin": "^2.1",
-        "yiisoft/log": "^1.0 || ^2.0"
+        "wikimedia/composer-merge-plugin": "^2.1"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

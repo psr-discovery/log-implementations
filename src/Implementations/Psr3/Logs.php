@@ -76,12 +76,6 @@ final class Logs extends Implementation implements LogsContract
             builder: static fn (string $class = '\Apix\Log\Logger'): object => new $class(),
         ));
 
-        self::$candidates->add(CandidateEntity::create(
-            package: 'yiisoft/log',
-            version: '^1.0 | ^2.0',
-            builder: static fn (string $class = '\Yiisoft\Log\Logger'): object => new $class(),
-        ));
-
         return self::$candidates;
     }
 
@@ -153,6 +147,12 @@ final class Logs extends Implementation implements LogsContract
         }
 
         $extendedCandidates->set(self::candidates());
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'yiisoft/log',
+            version: '^1.0 | ^2.0',
+            builder: static fn (): null => null,
+        ));
 
         $extendedCandidates->add(CandidateEntity::create(
             package: 'graylog2/gelf-php',
