@@ -40,6 +40,8 @@ The following implementations can be discovered, but require manual instantiatio
 -   [neos/flow-log](https://github.com/neos/flow-log) ^7.0 | ^8.0 | ^9.0
 -   [symfony/console](https://github.com/symfony/console) ^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
 -   [symfony/http-kernel](https://github.com/symfony/http-kernel) ^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
+-   [tempest/framework](https://github.com/tempestphp/tempest-framework) ^1.0 | ^2.0 | ^3.0
+-   [tempest/log](https://github.com/tempestphp/tempest-log) ^1.0 | ^2.0 | ^3.0
 -   [yiisoft/log](https://github.com/yiisoft/log) ^1.0 | ^2.0
 
 The following mock implementations are also available:

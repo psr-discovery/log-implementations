@@ -207,5 +207,17 @@ final class Logs extends Implementation implements LogsContract
             version: '^4.0 | ^5.0',
             builder: static fn (): null => null,
         ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'tempest/log',
+            version: '^1.0 | ^2.0 | ^3.0',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'tempest/framework',
+            version: '^1.0 | ^2.0 | ^3.0',
+            builder: static fn (): null => null,
+        ));
     }
 }
