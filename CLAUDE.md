@@ -67,6 +67,8 @@ This is what nearly every change to this repo is.
 3. Update the "Implementations" lists in `README.md` and add a `CHANGELOG.md` entry.
 4. Update the expected package lists in the "priority order" and `allCandidates()` tests. If the package can be installed next to the others, also add it to `require-dev` with the same range (written with `||`, as `composer-normalize` wants) and to the `installed implementations` dataset.
 
+A framework major that has reached end-of-life can be dropped from a range. Laravel is accepted from 12: the terms `^7.0` to `^11.0` were removed from `illuminate/log`, once 11 stopped getting fixes. No `conflict` entry was added, so an application on one of those releases that updates this package no longer finds `illuminate/log` in `Discover::logs()`. The cells of a dropped major leave `integration-tests` before the range is narrowed here, because its CI runs against the released packages.
+
 ## Conventions
 
 Enforced by php-cs-fixer (`src/` and `tests/`) and rector (`src/`), so run `composer phpcs:fix` instead of formatting by hand: `declare(strict_types=1)`, `final` classes, Yoda comparisons, `! $x` spacing, static closures, trailing commas in multiline lists, and class members sorted alphabetically within their visibility group (a new method goes in alphabetical position, not at the end). Static closures are not enforced in `tests/`, where Pest binds each test closure to the test case. Psalm reports a method that overrides or implements another without `#[Override]`.
