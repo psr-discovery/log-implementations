@@ -198,7 +198,7 @@ final class Logs extends Implementation implements LogsContract
 
         $extendedCandidates->add(CandidateEntity::create(
             package: 'illuminate/log',
-            version: '^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0',
+            version: '^12.0 | ^13.0',
             builder: static fn (): null => null,
         ));
 

@@ -162,6 +162,15 @@ it('lists tempest/framework at the releases of tempest/log, which it replaces', 
         ->and(Semver::satisfies('0.0.7', $version))->toBeFalse();
 });
 
+it('lists illuminate/log from Laravel 12 and none of the releases before it', function (): void {
+    $version = Logs::allCandidates()->get('illuminate/log')?->getVersion() ?? '';
+
+    expect(Semver::satisfies('12.0.0', $version))->toBeTrue()
+        ->and(Semver::satisfies('13.0.0', $version))->toBeTrue()
+        ->and(Semver::satisfies('11.47.0', $version))->toBeFalse()
+        ->and(Semver::satisfies('7.30.6', $version))->toBeFalse();
+});
+
 it('gives every candidate a version constraint Composer can parse', function (): void {
     $parser = new VersionParser();
 
