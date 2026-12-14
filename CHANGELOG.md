@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+-   [`fig/log-test`](https://github.com/php-fig/log-test) `^1.0`, the test logger of PHP-FIG, is instantiated automatically. It ranks with the other test loggers, after `colinodell/psr-testlogger` and `metasyntactical/inmemory-logger` and ahead of `apix/log`: where it is installed next to `apix/log`, `Discover::log()` now returns `Psr\Log\Test\TestLogger`.
+
 ### Removed
 
 -   `illuminate/log` is listed from 12 only (`^12.0 | ^13.0`). Laravel 7 to 11 are end-of-life, and `Discover::logs()` no longer lists the package on those releases.

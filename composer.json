@@ -26,6 +26,7 @@
     "require-dev": {
         "apix/log": "^1.0",
         "colinodell/psr-testlogger": "^1.0",
+        "fig/log-test": "^1.0",
         "friendsofphp/php-cs-fixer": "^3.95",
         "metasyntactical/inmemory-logger": "^2.0",
         "mockery/mockery": "^1.6.12",

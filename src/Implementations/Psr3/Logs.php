@@ -71,6 +71,12 @@ final class Logs extends Implementation implements LogsContract
         ));
 
         self::$candidates->add(CandidateEntity::create(
+            package: 'fig/log-test',
+            version: '^1.0',
+            builder: static fn (string $class = '\Psr\Log\Test\TestLogger'): object => new $class(),
+        ));
+
+        self::$candidates->add(CandidateEntity::create(
             package: 'apix/log',
             version: '^1.0',
             builder: static fn (string $class = '\Apix\Log\Logger'): object => new $class(),

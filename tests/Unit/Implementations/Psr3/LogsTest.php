@@ -119,6 +119,7 @@ it('offers neos/flow-log only at the releases that install on PHP 8.2', function
 dataset('installed implementations', [
     'colinodell/psr-testlogger',
     'metasyntactical/inmemory-logger',
+    'fig/log-test',
     'apix/log',
 ]);
 
@@ -126,6 +127,7 @@ it('lists its candidates in priority order', function (): void {
     expect(array_keys(Logs::candidates()->all()))->toBe([
         'colinodell/psr-testlogger',
         'metasyntactical/inmemory-logger',
+        'fig/log-test',
         'apix/log',
     ]);
 });
