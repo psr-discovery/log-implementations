@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Removed
 
 -   `illuminate/log` is listed from 12 only (`^12.0 | ^13.0`). Laravel 7 to 11 are end-of-life, and `Discover::logs()` no longer lists the package on those releases.
+-   `laminas/laminas-log` is no longer listed. The package is abandoned in favour of Monolog and its repository is archived, and its last release declares no PHP version above 8.3. It was never instantiated, so `Discover::log()` returns what it did.
 
 ## [1.6.0] - 2026-12-13
 

@@ -102,11 +102,6 @@ it('keeps the instance passed to use() when its candidates change', function ():
 
     expect(Logs::using())->toBe($instance);
 });
-it('offers laminas/laminas-log only as a candidate that needs configuration', function (): void {
-    expect(Logs::candidates()->has('laminas/laminas-log'))->toBeFalse()
-        ->and(Logs::allCandidates()->has('laminas/laminas-log'))->toBeTrue();
-});
-
 it('offers symfony/http-kernel only as a candidate that needs configuration', function (): void {
     expect(Logs::candidates()->has('symfony/http-kernel'))->toBeFalse()
         ->and(Logs::allCandidates()->has('symfony/http-kernel'))->toBeTrue();
@@ -143,7 +138,6 @@ it('appends the candidates that need configuration in allCandidates()', function
         'monolog/monolog',
         'google/cloud-logging',
         'neos/flow-log',
-        'laminas/laminas-log',
         'symfony/http-kernel',
         'symfony/console',
         'illuminate/log',
