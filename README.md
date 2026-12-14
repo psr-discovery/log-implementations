@@ -32,15 +32,22 @@ The following `psr/log-implementation` implementations are discovered and instan
 The following implementations can be discovered, but require manual instantiation due to their configuration requirements:
 
 -   [cakephp/log](https://github.com/cakephp/log) ^4.0 | ^5.0
+-   [codeigniter4/framework](https://github.com/codeigniter4/framework) ^4.0
+-   [consolidation/log](https://github.com/consolidation/log) ^1.0 | ^2.0 | ^3.0
+-   [drupal/core](https://github.com/drupal/core) ^11.0 | ^12.0
 -   [google/cloud-logging](https://github.com/googleapis/google-cloud-php-logging) ^1.22 | ^2.0
 -   [graylog2/gelf-php](https://github.com/bzikarsky/gelf-php) ^1.2 | ^2.0
 -   [illuminate/log](https://github.com/illuminate/log) ^12.0 | ^13.0
 -   [monolog/monolog](https://github.com/Seldaek/monolog) ^1.11 | ^2.0 | ^3.0
 -   [neos/flow-log](https://github.com/neos/flow-log) ^7.0 | ^8.0 | ^9.0
+-   [rollbar/rollbar](https://github.com/rollbar/rollbar-php) ^3.0 | ^4.0
 -   [symfony/console](https://github.com/symfony/console) ^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
 -   [symfony/http-kernel](https://github.com/symfony/http-kernel) ^3.4 | ^4.0 | ^5.0 | ^6.0 | ^7.0 | ^8.0
 -   [tempest/framework](https://github.com/tempestphp/tempest-framework) ^1.0 | ^2.0 | ^3.0
 -   [tempest/log](https://github.com/tempestphp/tempest-log) ^1.0 | ^2.0 | ^3.0
+-   [topthink/framework](https://github.com/top-think/framework) ^6.0 | ^8.0
+-   [tracy/tracy](https://github.com/nette/tracy) ^2.6
+-   [typo3/cms-core](https://github.com/TYPO3-CMS/core) ^11.0 | ^12.0 | ^13.0 | ^14.0
 -   [yiisoft/log](https://github.com/yiisoft/log) ^1.0 | ^2.0
 
 The following mock implementations are also available:

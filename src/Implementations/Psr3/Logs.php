@@ -219,5 +219,47 @@ final class Logs extends Implementation implements LogsContract
             version: '^1.0 | ^2.0 | ^3.0',
             builder: static fn (): null => null,
         ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'drupal/core',
+            version: '^11.0 | ^12.0',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'codeigniter4/framework',
+            version: '^4.0',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'typo3/cms-core',
+            version: '^11.0 | ^12.0 | ^13.0 | ^14.0',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'topthink/framework',
+            version: '^6.0 | ^8.0',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'consolidation/log',
+            version: '^1.0 | ^2.0 | ^3.0',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'rollbar/rollbar',
+            version: '^3.0 | ^4.0',
+            builder: static fn (): null => null,
+        ));
+
+        $extendedCandidates->add(CandidateEntity::create(
+            package: 'tracy/tracy',
+            version: '^2.6',
+            builder: static fn (): null => null,
+        ));
     }
 }

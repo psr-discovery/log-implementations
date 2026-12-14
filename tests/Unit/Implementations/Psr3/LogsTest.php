@@ -102,6 +102,24 @@ it('keeps the instance passed to use() when its candidates change', function ():
 
     expect(Logs::using())->toBe($instance);
 });
+it('offers the logger of a framework or a tool only as a candidate that needs configuration', function (string $package): void {
+    expect(Logs::candidates()->has($package))->toBeFalse()
+        ->and(Logs::allCandidates()->has($package))->toBeTrue();
+})->with(['drupal/core', 'codeigniter4/framework', 'typo3/cms-core', 'topthink/framework', 'consolidation/log', 'rollbar/rollbar', 'tracy/tracy']);
+
+it('starts the range of a package at the right release', function (string $package, string $without, string $with): void {
+    $version = Logs::allCandidates()->get($package)?->getVersion() ?? '';
+
+    expect(Semver::satisfies($with, $version))->toBeTrue()
+        ->and(Semver::satisfies($without, $version))->toBeFalse();
+})->with([
+    'drupal/core at 11, the oldest major that gets fixes' => ['drupal/core', '10.6.23', '11.0.0'],
+    'typo3/cms-core at 11, the oldest major that installs on PHP 8.2' => ['typo3/cms-core', '10.4.37', '11.5.41'],
+    'topthink/framework at 6, the first major with a PSR-3 logger' => ['topthink/framework', '5.1.42', '6.0.0'],
+    'rollbar/rollbar at 3, its first major for PHP 8' => ['rollbar/rollbar', '2.1.0', '3.0.0'],
+    'tracy/tracy at 2.6, the first release with a PSR-3 adapter' => ['tracy/tracy', '2.5.9', '2.6.0'],
+]);
+
 it('offers symfony/http-kernel only as a candidate that needs configuration', function (): void {
     expect(Logs::candidates()->has('symfony/http-kernel'))->toBeFalse()
         ->and(Logs::allCandidates()->has('symfony/http-kernel'))->toBeTrue();
@@ -146,6 +164,13 @@ it('appends the candidates that need configuration in allCandidates()', function
         'cakephp/log',
         'tempest/log',
         'tempest/framework',
+        'drupal/core',
+        'codeigniter4/framework',
+        'typo3/cms-core',
+        'topthink/framework',
+        'consolidation/log',
+        'rollbar/rollbar',
+        'tracy/tracy',
     ]);
 });
 

@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Added
 
 -   [`fig/log-test`](https://github.com/php-fig/log-test) `^1.0`, the test logger of PHP-FIG, is instantiated automatically. It ranks with the other test loggers, after `colinodell/psr-testlogger` and `metasyntactical/inmemory-logger` and ahead of `apix/log`: where it is installed next to `apix/log`, `Discover::log()` now returns `Psr\Log\Test\TestLogger`.
+-   `Discover::logs()` lists the loggers of four frameworks and three tools: [`drupal/core`](https://github.com/drupal/core) `^11.0 | ^12.0`, [`codeigniter4/framework`](https://github.com/codeigniter4/framework) `^4.0`, [`typo3/cms-core`](https://github.com/TYPO3-CMS/core) `^11.0 | ^12.0 | ^13.0 | ^14.0`, [`topthink/framework`](https://github.com/top-think/framework) `^6.0 | ^8.0`, [`consolidation/log`](https://github.com/consolidation/log) `^1.0 | ^2.0 | ^3.0`, [`rollbar/rollbar`](https://github.com/rollbar/rollbar-php) `^3.0 | ^4.0` and [`tracy/tracy`](https://github.com/nette/tracy) `^2.6`. Each needs configuration, so none is instantiated.
 
 ### Removed
 
